@@ -39,7 +39,7 @@ int main(int, char**) {
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) running = false;
         }
-
+        SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);
         SDL_RenderClear(renderer);
 
