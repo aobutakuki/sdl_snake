@@ -13,13 +13,17 @@
  *
  *
  */
+
+
+
 int main(int, char**) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return 1;
     }
-
-    SDL_Window* window = SDL_CreateWindow("Hello SDL3", 800, 600, SDL_WINDOW_RESIZABLE);
+    int WINDOW_WIDTH = 800;
+    int WINDOW_HEIGHT = 600;
+    SDL_Window* window = SDL_CreateWindow("Hello SDL3", WINDOW_WIDTH,WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE);
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
     SDL_Log("Renderer backend: %s", SDL_GetRendererName(renderer));  // should print "metal"
 
@@ -27,7 +31,7 @@ int main(int, char**) {
 
     //GAME STUFF:
     GameMap game_map;
-    int TILE_SIZE = 25;
+
 
     bool running = true;
     while (running) {
@@ -41,18 +45,18 @@ int main(int, char**) {
 
         SDL_SetRenderDrawColor(renderer,255,255,255,255);
 
-        int YCOORD = 50;
+        int YCOORD = game_map.getMapYPos(WINDOW_HEIGHT);
         for (int i = 0; i < game_map.getHeight(); i ++) {
-            int XCOORD = 50;
+            int XCOORD = game_map.getMapXPos(WINDOW_WIDTH);
             for (int j = 0; j < game_map.getWidth(); j++) {
-                SDL_Rect tile = {XCOORD,YCOORD,TILE_SIZE,TILE_SIZE };
-                XCOORD = XCOORD + TILE_SIZE;
+                SDL_Rect tile = {XCOORD,YCOORD, game_map.getTileSize(),game_map.getTileSize() };
+                XCOORD = XCOORD + game_map.getTileSize();
                 SDL_FRect Ftile;
                 SDL_RectToFRect(&tile,&Ftile);
                 SDL_RenderRect(renderer,&Ftile);
             }
 
-            YCOORD = YCOORD + TILE_SIZE;
+            YCOORD = YCOORD + game_map.getTileSize();
         }
 
         SDL_RenderPresent(renderer);
