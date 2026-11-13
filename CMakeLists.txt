@@ -8,6 +8,9 @@ add_executable(sdl_snake main.cpp
         getInput.h
         gamemap.cpp
         gamemap.h
+        snake.cpp
+        snake.h
+        game.h
 )
 
 find_package(SDL3 REQUIRED CONFIG)

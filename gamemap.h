@@ -1,9 +1,18 @@
 #ifndef SDL_SNAKE_GAMEMAP_H
 #define SDL_SNAKE_GAMEMAP_H
 
+enum class Tile {
+    Empty,
+    Fruit,
+    Snake
+};
+
 class GameMap {
     public:
+    GameMap();
     bool isEmpty(int x, int y);
+    void insertInMap(int x, int y, Tile tile);
+    Tile getTile(int x, int y);
     int getWidth();
     int getHeight();
     int getTileSize();
@@ -14,7 +23,7 @@ private:
     const static int Y_HEIGHT = 16;
     const static int TILE_SIZE = 25;
 
-    bool Map[X_WIDTH][Y_HEIGHT];
+    Tile Map[X_WIDTH][Y_HEIGHT];
 
 
 };

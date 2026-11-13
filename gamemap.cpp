@@ -3,6 +3,22 @@
 //
 
 #include "gamemap.h"
+GameMap::GameMap() {
+    for (int i = 0; i < Y_HEIGHT; i++) {
+        for (int j = 0; j < X_WIDTH; j++) {
+            this->Map[i][j] = Tile::Empty;
+        }
+    }
+}
+
+
+void GameMap::insertInMap(int x, int y, Tile tile) {
+    Map[y][x] = tile;
+}
+
+Tile GameMap::getTile(int x, int y) {
+    return Map[y][x];
+}
 
 int GameMap::getWidth() {
     return X_WIDTH;

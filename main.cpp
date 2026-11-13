@@ -2,6 +2,7 @@
 #include <SDL3/SDL_main.h>
 #include <iostream>
 #include "gamemap.h"
+#include "snake.h"
 
 /*
  * 1. Find a way to make a board, we can most likely store it in a 2 dimensional array with coordinates: [x][y]
@@ -31,7 +32,8 @@ int main(int, char**) {
 
     //GAME STUFF:
     GameMap game_map;
-
+    Snake snake(4,5);
+    game_map.insertInMap(4,5,Tile::Snake);
 
     bool running = true;
     while (running) {
@@ -53,7 +55,14 @@ int main(int, char**) {
                 XCOORD = XCOORD + game_map.getTileSize();
                 SDL_FRect Ftile;
                 SDL_RectToFRect(&tile,&Ftile);
-                SDL_RenderRect(renderer,&Ftile);
+                if (game_map.getTile(j,i) == Tile::Snake) {
+                    SDL_RenderFillRect(renderer,&Ftile);
+                }else {
+                    SDL_RenderRect(renderer,&Ftile);
+                }
+
+
+
             }
 
             YCOORD = YCOORD + game_map.getTileSize();
