@@ -43,3 +43,7 @@ int GameMap::getMapYPos(int WINDOW_HEIGHT) {
 
 
 
+Position::Position(int x, int y) {
+    this->xPostition = x;
+    this->yPosition = y;
+}

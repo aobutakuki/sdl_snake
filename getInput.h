@@ -5,4 +5,8 @@
 #ifndef SDL_SNAKE_GETINPUT_H
 #define SDL_SNAKE_GETINPUT_H
 
+
+
+
+
 #endif //SDL_SNAKE_GETINPUT_H

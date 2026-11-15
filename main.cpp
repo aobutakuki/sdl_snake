@@ -1,9 +1,14 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <iostream>
+#include <thread>
+#include <chrono>
+#include  <vector>
+
+
 #include "gamemap.h"
 #include "snake.h"
-
+#include "game.h"
 /*
  * 1. Find a way to make a board, we can most likely store it in a 2 dimensional array with coordinates: [x][y]
  * 2. Once we have that we must be able to summon a snake and walk with it using WASD
@@ -31,16 +36,23 @@ int main(int, char**) {
 
 
     //GAME STUFF:
+    Game game;
     GameMap game_map;
-    Snake snake(4,5);
+    Snake snake(5,5);
+
     game_map.insertInMap(4,5,Tile::Snake);
 
     bool running = true;
+
     while (running) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) running = false;
         }
+
+
+
+
         SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);
         SDL_RenderClear(renderer);
@@ -55,11 +67,18 @@ int main(int, char**) {
                 XCOORD = XCOORD + game_map.getTileSize();
                 SDL_FRect Ftile;
                 SDL_RectToFRect(&tile,&Ftile);
-                if (game_map.getTile(j,i) == Tile::Snake) {
-                    SDL_RenderFillRect(renderer,&Ftile);
-                }else {
-                    SDL_RenderRect(renderer,&Ftile);
+
+                for (int k = 0; k < snake.SnakePosition.size(); k++) {
+
+                    // i -> y || j -> x
+                    if (snake.SnakePosition[k].yPosition == i && snake.SnakePosition[k].xPostition == j) {
+                        SDL_RenderFillRect(renderer,&Ftile);
+                    }
+
                 }
+
+                SDL_RenderRect(renderer,&Ftile);
+
 
 
 
@@ -74,5 +93,11 @@ int main(int, char**) {
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
+
+
+    //Slow down game loop
+    std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
+
+
     return 0;
 }

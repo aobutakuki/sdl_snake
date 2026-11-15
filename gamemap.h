@@ -7,6 +7,13 @@ enum class Tile {
     Snake
 };
 
+struct Position {
+    int xPostition;
+    int yPosition;
+    Position(int x, int y);
+
+};
+
 class GameMap {
     public:
     GameMap();
