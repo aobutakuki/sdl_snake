@@ -9,6 +9,7 @@
 #include "gamemap.h"
 #include "snake.h"
 #include "game.h"
+#include "getInput.h"
 /*
  * 1. Find a way to make a board, we can most likely store it in a 2 dimensional array with coordinates: [x][y]
  * 2. Once we have that we must be able to summon a snake and walk with it using WASD
@@ -39,6 +40,7 @@ int main(int, char**) {
     Game game;
     GameMap game_map;
     Snake snake(5,5);
+    GetInput get_input;
 
     game_map.insertInMap(4,5,Tile::Snake);
 
@@ -49,6 +51,7 @@ int main(int, char**) {
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) running = false;
         }
+
         //Slow down game loop
         std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
 
