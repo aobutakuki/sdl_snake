@@ -3,3 +3,6 @@
 //
 
 #include "getInput.h"
+
+Direction GetInput::getUserInput() {
+}

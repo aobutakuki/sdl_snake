@@ -27,7 +27,16 @@ void Snake::addSnakeSize(int sizeAdd) {
 
 }
 
-void Snake::setSnakeHeadPos(int x, int y) {
-    SnakePosition[0].xPostition = x;
-    SnakePosition[0].yPosition = y;
+//dqueue can most likely be used
+void Snake::snakeWalk() {
+
+    SnakePosition.insert(SnakePosition.begin(),
+        Position(SnakePosition[0].xPostition,(SnakePosition[0].yPosition - 1)));
+
+    SnakePosition.pop_back();
+
+
+
 }
+
+

@@ -49,8 +49,10 @@ int main(int, char**) {
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) running = false;
         }
+        //Slow down game loop
+        std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
 
-
+        snake.snakeWalk();
 
 
         SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
@@ -95,8 +97,7 @@ int main(int, char**) {
     SDL_Quit();
 
 
-    //Slow down game loop
-    std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
+
 
 
     return 0;

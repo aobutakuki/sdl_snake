@@ -13,7 +13,10 @@ public:
 
     Snake(int startX, int startY);
     void addSnakeSize(int sizeAdd);
-    void setSnakeHeadPos(int x, int y);
+    void snakeWalk();
+
+
+
 
     const static int START_SIZE = 3;
     bool isAlive = true;
