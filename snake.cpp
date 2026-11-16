@@ -20,7 +20,7 @@ Snake::Snake(int startX, int startY) {
         SnakePosition.push_back(Position(startX,startY));
     }
 
-
+    snakeDirection = Direction::Up;
 }
 
 
@@ -35,9 +35,6 @@ void Snake::snakeWalk() {
     switch (snakeDirection) {
         case Direction::Up:
             newPosition = Position(SnakePosition[0].xPostition,(SnakePosition[0].yPosition - 1));
-
-
-
             break;
 
         case Direction::Down:
@@ -69,8 +66,9 @@ void Snake::snakeWalk() {
 }
 
 void Snake::setDirection(Direction direction) {
-
-    snakeDirection = direction;
+    if (direction != Direction::None) {
+        snakeDirection = direction;
+    }
 }
 
 

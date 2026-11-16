@@ -11,7 +11,7 @@ enum class Direction {
     Right,
     Up,
     Down,
-
+    None
 };
 
 struct GetInput {

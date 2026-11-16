@@ -42,7 +42,7 @@ int main(int, char**) {
     Snake snake(5,5);
     GetInput get_input;
 
-    game_map.insertInMap(4,5,Tile::Snake);
+
 
     bool running = true;
 

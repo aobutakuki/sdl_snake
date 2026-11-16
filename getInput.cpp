@@ -5,7 +5,7 @@
 #include "getInput.h"
 
 #include <SDL3/SDL_events.h>
-#include <SDL3/SDL_oldnames.h>
+
 
 
 GetInput::GetInput() {
@@ -19,5 +19,6 @@ Direction GetInput::getUserInput() {
     if (keys[SDL_SCANCODE_D]){return Direction::Right;}
     if (keys[SDL_SCANCODE_S]){return Direction::Down;}
 
+    return Direction::None;
 
 }
