@@ -6,6 +6,7 @@
 #include "gamemap.h"
 #include "getInput.h"
 #include  <vector>
+#include <algorithm>
 
 
 
@@ -30,26 +31,25 @@ void Snake::addSnakeSize(int sizeAdd) {
 
 //dqueue can most likely be used
 void Snake::snakeWalk() {
-
+    Position newPosition = Position(SnakePosition[0].xPostition,SnakePosition[0].yPosition);
     switch (snakeDirection) {
         case Direction::Up:
-            SnakePosition.insert(SnakePosition.begin(),
-       Position(SnakePosition[0].xPostition,(SnakePosition[0].yPosition - 1)));
+            newPosition = Position(SnakePosition[0].xPostition,(SnakePosition[0].yPosition - 1));
+
+
+
             break;
 
         case Direction::Down:
-            SnakePosition.insert(SnakePosition.begin(),
-       Position(SnakePosition[0].xPostition,(SnakePosition[0].yPosition + 1)));
+            newPosition = Position(SnakePosition[0].xPostition,(SnakePosition[0].yPosition + 1));
             break;
 
         case Direction::Left:
-            SnakePosition.insert(SnakePosition.begin(),
-       Position((SnakePosition[0].xPostition - 1),(SnakePosition[0].yPosition)));
+            newPosition = Position((SnakePosition[0].xPostition - 1),(SnakePosition[0].yPosition));
             break;
 
         case Direction::Right:
-            SnakePosition.insert(SnakePosition.begin(),
-       Position((SnakePosition[0].xPostition + 1),(SnakePosition[0].yPosition)));
+            newPosition = Position((SnakePosition[0].xPostition + 1),(SnakePosition[0].yPosition));
             break;
 
 
@@ -59,13 +59,17 @@ void Snake::snakeWalk() {
     }
 
 
+
+
+    if (std::find(SnakePosition.begin(),SnakePosition.end(),newPosition) == SnakePosition.end()) {
+        SnakePosition.insert(SnakePosition.begin(),newPosition);
+    }
+
     SnakePosition.pop_back();
-
-
-
 }
 
 void Snake::setDirection(Direction direction) {
+
     snakeDirection = direction;
 }
 

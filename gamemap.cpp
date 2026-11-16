@@ -47,3 +47,11 @@ Position::Position(int x, int y) {
     this->xPostition = x;
     this->yPosition = y;
 }
+
+bool operator==(const Position &position1, const Position &position2) {
+    if (position1.xPostition == position2.xPostition && position1.yPosition == position2.yPosition) {
+        return true;
+    }else {
+        return false;
+    }
+}

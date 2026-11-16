@@ -14,6 +14,8 @@ struct Position {
 
 };
 
+bool operator==(const Position &position1, const Position &position2);
+
 class GameMap {
     public:
     GameMap();
