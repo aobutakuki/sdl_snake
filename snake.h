@@ -7,13 +7,16 @@
 #include "gamemap.h"
 #include <vector>
 
+#include "getInput.h"
+
 class Snake {
 public:
     std::vector<Position> SnakePosition;
-
+    Direction snakeDirection;
     Snake(int startX, int startY);
     void addSnakeSize(int sizeAdd);
     void snakeWalk();
+    void setDirection(Direction direction);
 
 
 

@@ -55,6 +55,7 @@ int main(int, char**) {
         //Slow down game loop
         std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
 
+        snake.setDirection(get_input.getUserInput());
         snake.snakeWalk();
 
 

@@ -8,7 +8,7 @@
 class Game {
 public:
 
-    int GAME_SPEED = 100; // 1 second - SPEED for loop
+    int GAME_SPEED = 300; // 1 second - SPEED for loop
 };
 
 
