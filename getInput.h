@@ -18,7 +18,7 @@ struct GetInput {
     static const int SDL_KEY_EVENT_NUMBER = 322;
     const bool* keys = SDL_GetKeyboardState(nullptr);
     GetInput();
-    Direction getUserInput();
+    Direction getUserInput(Direction currentDirection);
 
 };
 

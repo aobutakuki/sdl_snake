@@ -12,12 +12,12 @@ GetInput::GetInput() {
 
 }
 
-Direction GetInput::getUserInput() {
+Direction GetInput::getUserInput(Direction currentDirection) {
 
-    if (keys[SDL_SCANCODE_W]){ return Direction::Up;}
-    if (keys[SDL_SCANCODE_A]){return Direction::Left;}
-    if (keys[SDL_SCANCODE_D]){return Direction::Right;}
-    if (keys[SDL_SCANCODE_S]){return Direction::Down;}
+    if (keys[SDL_SCANCODE_W] && currentDirection != Direction::Down){ return Direction::Up;}
+    if (keys[SDL_SCANCODE_A] && currentDirection != Direction::Right){return Direction::Left;}
+    if (keys[SDL_SCANCODE_D] && currentDirection != Direction::Left){return Direction::Right;}
+    if (keys[SDL_SCANCODE_S] && currentDirection != Direction::Up){return Direction::Down;}
 
     return Direction::None;
 

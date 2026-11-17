@@ -55,9 +55,9 @@ int main(int, char**) {
         //Slow down game loop
         std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
 
-        snake.setDirection(get_input.getUserInput());
+        snake.setDirection(get_input.getUserInput(snake.snakeDirection));
         snake.snakeWalk();
-        if (snake.checkSnakeBoundaries() == false) {
+        if (snake.checkSnakeBoundaries(game_map) == false || snake.isAlive == false) {
             game.deathPopUp(*window);
         }
 

@@ -57,10 +57,14 @@ void Snake::snakeWalk() {
     SnakePosition.pop_back();
 
     if (std::find(SnakePosition.begin(),SnakePosition.end(),newPosition) == SnakePosition.end()) {
+
+
         SnakePosition.insert(SnakePosition.begin(),newPosition);
     }
 
-
+    else {
+        isAlive == false;
+    }
 }
 
 
@@ -71,9 +75,11 @@ void Snake::setDirection(Direction direction) {
     }
 }
 
-bool Snake::checkSnakeBoundaries() {
+bool Snake::checkSnakeBoundaries(GameMap &game_map) {
 
-    if (SnakePosition[0].xPostition < 0 || SnakePosition[0].yPosition < 0) {
+    if (SnakePosition[0].xPostition < 0 || SnakePosition[0].yPosition < 0
+        || SnakePosition[0].xPostition >= game_map.getWidth() || SnakePosition[0].yPosition >= game_map.getHeight())  {
+
         return false;
     }else{
         return true;
