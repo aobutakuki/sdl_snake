@@ -55,7 +55,7 @@ int main(int, char**) {
 
         //Slow down game loop
         currentTime = SDL_GetTicks();
-        if (currentTime > lastTime + (1000 - game.GAME_SPEED)) {
+        if (currentTime > lastTime + (1000 - game.getGameSpeed())) {
 
             snake.setDirection(get_input.getUserInput(snake.snakeDirection));
             snake.snakeWalk();

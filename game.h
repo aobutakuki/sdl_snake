@@ -9,8 +9,13 @@
 class Game {
 public:
 
-    int GAME_SPEED = 600;
+    int getGameSpeed(){return this->GAME_SPEED;}
+    void increaseGameSpeed(int amount){GAME_SPEED+=amount;}
     void deathPopUp(SDL_Window &window);
+
+private:
+    int GAME_SPEED = 600;
+
 
 };
 

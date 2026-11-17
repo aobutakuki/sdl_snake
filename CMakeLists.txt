@@ -12,6 +12,8 @@ add_executable(sdl_snake main.cpp
         snake.h
         game.h
         game.cpp
+        fruit.cpp
+        fruit.h
 )
 
 find_package(SDL3 REQUIRED CONFIG)
