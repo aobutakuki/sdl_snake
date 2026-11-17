@@ -17,7 +17,7 @@ public:
     void addSnakeSize(int sizeAdd);
     void snakeWalk();
     void setDirection(Direction direction);
-
+    bool checkSnakeBoundaries();
 
 
 

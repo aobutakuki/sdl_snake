@@ -57,7 +57,9 @@ int main(int, char**) {
 
         snake.setDirection(get_input.getUserInput());
         snake.snakeWalk();
-
+        if (snake.checkSnakeBoundaries() == false) {
+            game.deathPopUp(*window);
+        }
 
         SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
         SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);

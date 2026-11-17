@@ -7,9 +7,7 @@
 #include "getInput.h"
 #include  <vector>
 #include <algorithm>
-
-
-
+#include <iostream>
 
 
 Snake::Snake(int startX, int startY) {
@@ -56,19 +54,31 @@ void Snake::snakeWalk() {
     }
 
 
-
+    SnakePosition.pop_back();
 
     if (std::find(SnakePosition.begin(),SnakePosition.end(),newPosition) == SnakePosition.end()) {
         SnakePosition.insert(SnakePosition.begin(),newPosition);
     }
 
-    SnakePosition.pop_back();
+
 }
+
+
 
 void Snake::setDirection(Direction direction) {
     if (direction != Direction::None) {
         snakeDirection = direction;
     }
+}
+
+bool Snake::checkSnakeBoundaries() {
+
+    if (SnakePosition[0].xPostition < 0 || SnakePosition[0].yPosition < 0) {
+        return false;
+    }else{
+        return true;
+    }
+
 }
 
 
