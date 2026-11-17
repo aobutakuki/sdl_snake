@@ -45,7 +45,8 @@ int main(int, char**) {
 
 
     bool running = true;
-
+    unsigned int lastTime = 0;
+    int currentTime;
     while (running) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
@@ -53,49 +54,52 @@ int main(int, char**) {
         }
 
         //Slow down game loop
-        std::this_thread::sleep_for(std::chrono::milliseconds((1000 - game.GAME_SPEED)));
+        currentTime = SDL_GetTicks();
+        if (currentTime > lastTime + (1000 - game.GAME_SPEED)) {
 
-        snake.setDirection(get_input.getUserInput(snake.snakeDirection));
-        snake.snakeWalk();
-        if (snake.checkSnakeBoundaries(game_map) == false || snake.isAlive == false) {
-            game.deathPopUp(*window);
-        }
+            snake.setDirection(get_input.getUserInput(snake.snakeDirection));
+            snake.snakeWalk();
+            if (snake.checkSnakeBoundaries(game_map) == false || snake.isAlive == false) {
+                game.deathPopUp(*window);
+            }
 
-        SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
-        SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);
-        SDL_RenderClear(renderer);
+            SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
+            SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);
+            SDL_RenderClear(renderer);
 
-        SDL_SetRenderDrawColor(renderer,255,255,255,255);
+            SDL_SetRenderDrawColor(renderer,255,255,255,255);
 
-        int YCOORD = game_map.getMapYPos(WINDOW_HEIGHT);
-        for (int i = 0; i < game_map.getHeight(); i ++) {
-            int XCOORD = game_map.getMapXPos(WINDOW_WIDTH);
-            for (int j = 0; j < game_map.getWidth(); j++) {
-                SDL_Rect tile = {XCOORD,YCOORD, game_map.getTileSize(),game_map.getTileSize() };
-                XCOORD = XCOORD + game_map.getTileSize();
-                SDL_FRect Ftile;
-                SDL_RectToFRect(&tile,&Ftile);
+            int YCOORD = game_map.getMapYPos(WINDOW_HEIGHT);
+            for (int i = 0; i < game_map.getHeight(); i ++) {
+                int XCOORD = game_map.getMapXPos(WINDOW_WIDTH);
+                for (int j = 0; j < game_map.getWidth(); j++) {
+                    SDL_Rect tile = {XCOORD,YCOORD, game_map.getTileSize(),game_map.getTileSize() };
+                    XCOORD = XCOORD + game_map.getTileSize();
+                    SDL_FRect Ftile;
+                    SDL_RectToFRect(&tile,&Ftile);
 
-                for (int k = 0; k < snake.SnakePosition.size(); k++) {
+                    for (int k = 0; k < snake.SnakePosition.size(); k++) {
 
-                    // i -> y || j -> x
-                    if (snake.SnakePosition[k].yPosition == i && snake.SnakePosition[k].xPostition == j) {
-                        SDL_RenderFillRect(renderer,&Ftile);
+                        // i -> y || j -> x
+                        if (snake.SnakePosition[k].yPosition == i && snake.SnakePosition[k].xPostition == j) {
+                            SDL_RenderFillRect(renderer,&Ftile);
+                        }
+
                     }
+
+                    SDL_RenderRect(renderer,&Ftile);
+
+
+
 
                 }
 
-                SDL_RenderRect(renderer,&Ftile);
-
-
-
-
+                YCOORD = YCOORD + game_map.getTileSize();
             }
 
-            YCOORD = YCOORD + game_map.getTileSize();
+            SDL_RenderPresent(renderer);
+        lastTime = currentTime;
         }
-
-        SDL_RenderPresent(renderer);
     }
 
     SDL_DestroyRenderer(renderer);

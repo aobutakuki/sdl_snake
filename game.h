@@ -9,7 +9,7 @@
 class Game {
 public:
 
-    int GAME_SPEED = 500; // 1 second - SPEED for loop
+    int GAME_SPEED = 600;
     void deathPopUp(SDL_Window &window);
 
 };
