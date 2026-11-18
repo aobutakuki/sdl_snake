@@ -74,6 +74,11 @@ int main(int, char**) {
             if (snake.SnakePosition[0] == fruit.getPos()) {
                 snake.addSnakeSize(1);
 
+                int GAME_SPEED_ADD = 20;
+                if (game.getGameSpeed() != (1000 - GAME_SPEED_ADD)) {
+                    game.increaseGameSpeed(10);
+
+                }
 
                 bool isEmpty = false;
 
@@ -116,8 +121,7 @@ int main(int, char**) {
                         if (snake.SnakePosition[k].yPosition == i && snake.SnakePosition[k].xPostition == j) {
                             SDL_RenderFillRect(renderer,&Ftile);
                         }
-                        std::cout << "Current i = " << i << " | Current j = " << j << std::endl;
-                        std::cout << "Current Fruit Pos: " <<  fruit.getXPos() << " | " << fruit.getYPos() << std::endl;
+
                         if (fruit.getYPos() == i && fruit.getXPos() == j) {
 
                             SDL_SetRenderDrawColor(renderer,255,0,0,255);
