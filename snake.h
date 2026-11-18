@@ -18,7 +18,7 @@ public:
     void snakeWalk();
     void setDirection(Direction direction);
     bool checkSnakeBoundaries(GameMap &game_map);
-
+    bool findPos(Position position);
 
 
     const static int START_SIZE = 3;

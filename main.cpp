@@ -3,9 +3,11 @@
 #include <iostream>
 #include <thread>
 #include <chrono>
+#include <random>
 #include  <vector>
 
 
+#include "fruit.h"
 #include "gamemap.h"
 #include "snake.h"
 #include "game.h"
@@ -41,7 +43,13 @@ int main(int, char**) {
     GameMap game_map;
     Snake snake(5,5);
     GetInput get_input;
+    Fruit fruit(7,8);
 
+    //random:
+    std::random_device dev;
+    std::mt19937 rng(dev());
+    std::uniform_int_distribution<int> distX(0,game_map.getWidth() - 1);
+    std::uniform_int_distribution<int> distY(0,game_map.getHeight() - 1);
 
 
     bool running = true;
@@ -61,6 +69,30 @@ int main(int, char**) {
             snake.snakeWalk();
             if (snake.checkSnakeBoundaries(game_map) == false || snake.isAlive == false) {
                 game.deathPopUp(*window);
+            }
+
+            if (snake.SnakePosition[0] == fruit.getPos()) {
+                snake.addSnakeSize(1);
+
+
+                bool isEmpty = false;
+
+                while (!isEmpty) {
+
+
+                    int x = distX(rng);
+                    int y = distY(rng);
+
+                    Position newFruitPosition = {x,y};
+
+                    if (!snake.findPos(newFruitPosition)){
+                        isEmpty = true;
+                        fruit.setFruitPos(newFruitPosition);
+
+
+                        break;
+                    }
+                }
             }
 
             SDL_GetWindowSize(window, &WINDOW_WIDTH,&WINDOW_HEIGHT);
@@ -84,6 +116,17 @@ int main(int, char**) {
                         if (snake.SnakePosition[k].yPosition == i && snake.SnakePosition[k].xPostition == j) {
                             SDL_RenderFillRect(renderer,&Ftile);
                         }
+                        std::cout << "Current i = " << i << " | Current j = " << j << std::endl;
+                        std::cout << "Current Fruit Pos: " <<  fruit.getXPos() << " | " << fruit.getYPos() << std::endl;
+                        if (fruit.getYPos() == i && fruit.getXPos() == j) {
+
+                            SDL_SetRenderDrawColor(renderer,255,0,0,255);
+                            SDL_RenderFillRect(renderer,&Ftile);
+                            SDL_SetRenderDrawColor(renderer,255,255,255,255);
+
+                        }
+
+
 
                     }
 

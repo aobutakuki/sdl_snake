@@ -23,8 +23,9 @@ Snake::Snake(int startX, int startY) {
 
 
 void Snake::addSnakeSize(int sizeAdd) {
-
-
+    int lastX = SnakePosition.back().xPostition;
+    int lastY = SnakePosition.back().yPosition;
+    SnakePosition.push_back(Position(lastX,lastY));
 }
 
 //dqueue can most likely be used
@@ -85,6 +86,16 @@ bool Snake::checkSnakeBoundaries(GameMap &game_map) {
         return true;
     }
 
+}
+
+bool Snake::findPos(Position position) {
+    for (int i = 0; i < SnakePosition.size(); i++) {
+        if (SnakePosition[i] == position) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 
