@@ -67,12 +67,15 @@ int main(int, char**) {
 
             snake.setDirection(get_input.getUserInput(snake.snakeDirection));
             snake.snakeWalk();
+            game.increaseScore();
             if (snake.checkSnakeBoundaries(game_map) == false || snake.isAlive == false) {
                 game.deathPopUp(*window);
             }
 
             if (snake.SnakePosition[0] == fruit.getPos()) {
                 snake.addSnakeSize(1);
+                game.increaseMultiplier();
+                game.increaseFruitCount();
 
                 int GAME_SPEED_ADD = 20;
                 if (game.getGameSpeed() != (1000 - GAME_SPEED_ADD)) {
@@ -143,6 +146,12 @@ int main(int, char**) {
 
                 YCOORD = YCOORD + game_map.getTileSize();
             }
+
+            game.displayScore(renderer,
+                (game_map.getMapXPos(WINDOW_WIDTH)),
+                (game_map.getMapYPos(WINDOW_HEIGHT) +  (game_map.getTileSize() * game_map.getHeight()) + game_map.getTileSize()),
+                (game_map.getWidth() * game_map.getTileSize()),
+                (game_map.getHeight() *game_map.getTileSize()) / 8);
 
             SDL_RenderPresent(renderer);
         lastTime = currentTime;
