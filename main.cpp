@@ -32,7 +32,7 @@ int main(int, char**) {
     }
     int WINDOW_WIDTH = 800;
     int WINDOW_HEIGHT = 600;
-    SDL_Window* window = SDL_CreateWindow("Hello SDL3", WINDOW_WIDTH,WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE);
+    SDL_Window* window = SDL_CreateWindow("SNAKE SDL3", WINDOW_WIDTH,WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE);
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
     SDL_Log("Renderer backend: %s", SDL_GetRendererName(renderer));  // should print "metal"
 
@@ -87,7 +87,9 @@ int main(int, char**) {
 
                 while (!isEmpty) {
 
-
+                    if (snake.SnakePosition.size() == (game_map.getHeight() * game_map.getWidth())){
+                        game.winPopUp(*window);
+                    }
                     int x = distX(rng);
                     int y = distY(rng);
 

@@ -18,12 +18,13 @@ public:
     void increaseMultiplier(){GAME_SCORE_MULTIPLIER += (GAME_SCORE_MULTIPLIER * 0.10);}
     void increaseFruitCount(){FRUIT_COUNT++;}
     bool getGameOn(){return gameOn;}
+    void winPopUp(SDL_Window &window);
 private:
     bool gameOn = true;
     const static int GAME_POINT = 10;
-    int GAME_SPEED = 600;
+    int GAME_SPEED = 650;
     unsigned int GAME_SCORE = 0;
-    float GAME_SCORE_MULTIPLIER = 1;
+    float GAME_SCORE_MULTIPLIER = 1.2;
     int FRUIT_COUNT = 0;
     const static int TEXT_SIZE = 8;
 

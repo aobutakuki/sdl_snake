@@ -64,3 +64,14 @@ void Game::displayScore(SDL_Renderer *renderer, int x, int y, int w, int h) {
 
 
 }
+
+void Game::winPopUp(SDL_Window &window) {
+    const char* title = "Congratulations";
+    const char* message = "you have beaten my game";
+
+
+    SDL_ShowSimpleMessageBox(0,title,message,&window);
+
+    gameOn = false;
+}
+
