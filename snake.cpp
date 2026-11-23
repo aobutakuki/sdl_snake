@@ -64,7 +64,7 @@ void Snake::snakeWalk() {
     }
 
     else {
-        isAlive == false;
+        isAlive = false;
     }
 }
 
@@ -78,8 +78,12 @@ void Snake::setDirection(Direction direction) {
 
 bool Snake::checkSnakeBoundaries(GameMap &game_map) {
 
-    if (SnakePosition[0].xPostition < 0 || SnakePosition[0].yPosition < 0
-        || SnakePosition[0].xPostition >= game_map.getWidth() || SnakePosition[0].yPosition >= game_map.getHeight())  {
+    if (SnakePosition[0].xPostition < 0
+        || SnakePosition[0].yPosition < 0
+        || SnakePosition[0].xPostition >= game_map.getWidth()
+        || SnakePosition[0].yPosition >= game_map.getHeight()
+       || selfCollision()  ){
+
 
         return false;
     }else{
@@ -89,7 +93,7 @@ bool Snake::checkSnakeBoundaries(GameMap &game_map) {
 }
 
 bool Snake::findPos(Position position) {
-    for (int i = 0; i < SnakePosition.size(); i++) {
+    for (int i = 0; i <= SnakePosition.size(); i++) {
         if (SnakePosition[i] == position) {
             return true;
         }
@@ -98,4 +102,13 @@ bool Snake::findPos(Position position) {
     return false;
 }
 
+bool Snake::selfCollision() {
+    const Position& head = SnakePosition[0];
+    for (int i = 1; i < SnakePosition.size(); i++) {
+        if (SnakePosition[i] == head) {
+            return true;
+        }
+    }
 
+    return false;
+}

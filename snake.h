@@ -19,6 +19,7 @@ public:
     void setDirection(Direction direction);
     bool checkSnakeBoundaries(GameMap &game_map);
     bool findPos(Position position);
+    bool selfCollision();
 
 
     const static int START_SIZE = 3;
