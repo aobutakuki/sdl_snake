@@ -14,6 +14,8 @@ void Game::deathPopUp(SDL_Window &window) {
 
     SDL_ShowSimpleMessageBox(0,title,message,&window);
 
+    gameOn = false;
+
 
 }
 

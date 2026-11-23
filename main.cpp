@@ -55,7 +55,7 @@ int main(int, char**) {
     bool running = true;
     unsigned int lastTime = 0;
     int currentTime;
-    while (running) {
+    while (running && game.getGameOn()) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
             if (e.type == SDL_EVENT_QUIT) running = false;

@@ -17,7 +17,9 @@ public:
     void increaseScore() {GAME_SCORE += (GAME_POINT * GAME_SCORE_MULTIPLIER);}
     void increaseMultiplier(){GAME_SCORE_MULTIPLIER += (GAME_SCORE_MULTIPLIER * 0.10);}
     void increaseFruitCount(){FRUIT_COUNT++;}
+    bool getGameOn(){return gameOn;}
 private:
+    bool gameOn = true;
     const static int GAME_POINT = 10;
     int GAME_SPEED = 600;
     unsigned int GAME_SCORE = 0;
